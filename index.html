@@ -20,15 +20,11 @@
             --border-gold: rgba(197, 155, 69, 0.45);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: #f3e7d3;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 0%, rgba(197, 155, 69, 0.15) 0%, transparent 60%),
                 repeating-linear-gradient(45deg, rgba(197, 155, 69, 0.03) 0px, rgba(197, 155, 69, 0.03) 2px, transparent 2px, transparent 10px);
             color: var(--text-dark);
@@ -40,10 +36,8 @@
 
         #petal-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
             pointer-events: none;
             z-index: 999;
         }
@@ -63,8 +57,7 @@
 
         .corner-mandala {
             position: absolute;
-            width: 150px;
-            height: 150px;
+            width: 150px; height: 150px;
             opacity: 0.16;
             pointer-events: none;
             fill: var(--gold-primary);
@@ -75,8 +68,7 @@
         .bottom-right { bottom: -20px; right: -20px; transform: scale(-1, -1); }
 
         .ganesha-emblem {
-            width: 112px;
-            height: 112px;
+            width: 112px; height: 112px;
             margin: 0 auto 12px;
             display: flex;
             align-items: center;
@@ -89,8 +81,7 @@
             padding: 6px;
         }
         .ganesha-emblem img {
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             object-fit: contain;
             border-radius: 50%;
         }
@@ -125,10 +116,7 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
         }
-        .divider span {
-            color: var(--gold-primary);
-            font-size: 1.2rem;
-        }
+        .divider span { color: var(--gold-primary); font-size: 1.2rem; }
 
         .scene-banner {
             width: 100%;
@@ -139,20 +127,9 @@
             box-shadow: 0 8px 24px rgba(59, 35, 22, 0.12);
             background: #f8eedc;
         }
-        .scene-banner img {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-        }
-        #wedding-banner-slot img {
-            max-height: 540px;
-            object-position: center center;
-        }
-        #reception-banner-slot img {
-            max-height: 460px;
-            object-position: center 85%;
-        }
+        .scene-banner img { display: block; width: 100%; height: auto; object-fit: cover; }
+        #wedding-banner-slot img { max-height: 540px; object-position: center center; }
+        #reception-banner-slot img { max-height: 460px; object-position: center 85%; }
 
         .lead-text {
             font-style: italic;
@@ -170,11 +147,7 @@
             line-height: 1.25;
         }
 
-        .parents-text {
-            font-size: 1.08rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
+        .parents-text { font-size: 1.08rem; color: var(--text-muted); margin-top: 4px; }
 
         .weds-script {
             font-style: italic;
@@ -231,13 +204,9 @@
             border-radius: 50px;
             border: 1px solid var(--gold-light);
             box-shadow: 0 4px 12px rgba(128, 27, 27, 0.25);
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
-        .map-btn:hover {
-            background-color: var(--maroon-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(128, 27, 27, 0.35);
-        }
+        .map-btn:hover { background-color: var(--maroon-hover); transform: translateY(-2px); }
 
         .rsvp-box {
             background-color: #f8ebd4;
@@ -247,53 +216,15 @@
             margin-top: 28px;
         }
 
-        .blessing-text {
-            font-style: italic;
-            font-size: 1.2rem;
-            color: var(--text-dark);
-            margin-bottom: 18px;
-        }
+        .blessing-text { font-style: italic; font-size: 1.2rem; color: var(--text-dark); margin-bottom: 18px; }
+        .compliments-title { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--maroon-deep); margin-bottom: 4px; }
+        .compliments-names { font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; }
 
-        .compliments-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--maroon-deep);
-            margin-bottom: 4px;
-        }
+        .rsvp-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 10px; }
+        .rsvp-item { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
+        .rsvp-item a { color: var(--maroon-deep); font-weight: 600; text-decoration: none; }
 
-        .compliments-names {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-        }
-
-        .rsvp-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 10px;
-        }
-
-        .rsvp-item {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-        }
-
-        .rsvp-item a {
-            color: var(--maroon-deep);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        /* Floating Music Player Button */
-        .music-bar {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
+        .music-bar { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
 
         #music-btn {
             display: inline-flex;
@@ -309,15 +240,9 @@
             font-weight: 600;
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(59, 35, 22, 0.3);
-            transition: all 0.25s ease;
         }
+        #music-btn:hover { background: var(--maroon-hover); transform: scale(1.04); }
 
-        #music-btn:hover {
-            background: var(--maroon-hover);
-            transform: scale(1.04);
-        }
-
-        /* Keep iframe offscreen instead of display:none so mobile browsers allow audio */
         #song-embeds {
             position: fixed;
             left: -9999px;
@@ -334,3 +259,27 @@
     <canvas id="petal-canvas"></canvas>
 
     <div class="invitation-wrapper">
+        <div class="ganesha-emblem">
+            <img src="https://media-amazon.com" alt="Lord Ganesha">
+        </div>
+
+        <div class="mantra-title">|| Om Shri Ganeshaya Namah ||</div>
+        <div class="mantra-sub">Vakratunda Mahakaya Suryakoti Samaprabha...</div>
+
+        <div class="scene-banner" id="wedding-banner-slot">
+            <img src="wedding-ceremony.jpg" alt="Shubh Vivah Ceremony">
+        </div>
+
+        <p class="lead-text">We cordially invite you to the auspicious wedding of our beloved daughter,</p>
+
+        <h1 class="couple-name">SHIVANI CHATTERJEE</h1>
+        <p class="parents-text">(Daughter of Mrs. Rita Rani Chatterjee &amp; Late Nilotpal Chatterjee)</p>
+
+        <div class="weds-script">weds</div>
+
+        <h1 class="couple-name">HARSH ROHITKUMAR PANCHAL</h1>
+        <p class="parents-text">(Son of Mrs. Smitaben Panchal &amp; Mr. Rohitkumar Panchal)</p>
+
+        <div class="divider"><span>✽</span></div>
+
+        <div class="event-card">
