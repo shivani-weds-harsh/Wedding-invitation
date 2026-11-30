@@ -357,7 +357,7 @@
             100% { height: 14px; }
         }
 
-        /* Offscreen Song Embeds - kept active at low opacity so browser doesn't throttle audio */
+        /* Offscreen Song Embeds */
         #song-embeds {
             position: fixed;
             width: 240px;
@@ -407,7 +407,7 @@
     <!-- Native MP3 Audio (if HOSTED_MP3_URL is provided) -->
     <audio id="native-audio" loop preload="auto"></audio>
 
-    <!-- Offscreen "Tum Se Hi (Instrumental)" Audio Stream Players -->
+    <!-- Dual Stream Embeds: Slow Flute YouTube Primary + SoundCloud Fallback -->
     <div id="song-embeds" aria-hidden="true">
         <div id="yt-player"></div>
         <iframe id="sc-player" width="240" height="166" scrolling="no" frameborder="no" allow="autoplay"
@@ -630,22 +630,25 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. Soft Flute "Tum Se Hi (Instrumental)" Controller (SoundCloud Primary)
+        // 3. Universal 1st-Click Music Controller (Slow Flute YouTube Primary + SoundCloud Fallback)
         const btn = document.getElementById('music-btn');
         const icon = document.getElementById('music-icon');
         const status = document.getElementById('music-status');
         const nativeAudio = document.getElementById('native-audio');
+        const scIframe = document.getElementById('sc-player');
 
         let isPlaying = false;
         let pendingPlay = false;
 
+        let ytPlayer = null;
+        let ytReady = false;
+        let ytConfirmed = false;
+        let ytFallbackUsed = false;
+
         let scWidget = null;
         let scReady = false;
         let scConfirmed = false;
-
-        let ytPlayer = null;
-        let ytReady = false;
-        let fallbackTimeout = null;
+        let fallbackTimer = null;
 
         const isWebOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
@@ -670,8 +673,23 @@
             }
         }
 
-        function triggerStreamPlayback() {
-            clearTimeout(fallbackTimeout);
+        function startSoundCloud() {
+            if (scReady && scWidget) {
+                scWidget.setVolume(100);
+                scWidget.play();
+                setUIState('playing');
+                return true;
+            }
+            if (scIframe && scIframe.src.indexOf('auto_play=false') !== -1) {
+                scIframe.src = scIframe.src.replace('auto_play=false', 'auto_play=true');
+                setUIState('playing');
+                return true;
+            }
+            return false;
+        }
+
+        function triggerPlayback() {
+            clearTimeout(fallbackTimer);
 
             if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
                 nativeAudio.volume = 1.0;
@@ -681,50 +699,55 @@
                 return;
             }
 
-            // Always play the soft flute SoundCloud track (rushielmusic/tum-se-hi-instrumental) first
-            if (scReady && scWidget) {
-                scWidget.setVolume(100);
-                scWidget.play();
-                setUIState('playing');
-
-                // Only fall back to YouTube if SoundCloud fails to start within 2.5 seconds
-                fallbackTimeout = setTimeout(() => {
-                    if (isPlaying && !scConfirmed && isWebOrigin && ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-                        ytPlayer.unMute();
-                        ytPlayer.setVolume(100);
-                        ytPlayer.playVideo();
-                    }
-                }, 2500);
+            // Local file:// mode -> YouTube blocks local files, so play SoundCloud directly
+            if (!isWebOrigin) {
+                startSoundCloud();
                 return;
             }
 
-            // If user clicked before SoundCloud finished initializing, queue immediate start
+            // Web (http/https) mode -> Try Slow Flute YouTube first, auto-fallback to SoundCloud in 2.2s if blocked
+            if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.playVideo();
+                setUIState('playing');
+
+                fallbackTimer = setTimeout(() => {
+                    if (isPlaying && !ytConfirmed) {
+                        startSoundCloud();
+                    }
+                }, 2200);
+                return;
+            }
+
+            // If user clicked before YouTube API finished loading, queue YouTube AND start fallback timer
             setUIState('loading');
+            fallbackTimer = setTimeout(() => {
+                if ((isPlaying || pendingPlay) && !ytConfirmed) {
+                    startSoundCloud();
+                }
+            }, 2500);
         }
 
         if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
             nativeAudio.src = HOSTED_MP3_URL.trim();
             nativeAudio.load();
         } else {
-            // Initialize SoundCloud Soft Flute Instrumental Widget immediately
+            // Setup SoundCloud Widget in background
             function setupSoundCloud() {
-                if (window.SC && window.SC.Widget) {
-                    scWidget = SC.Widget(document.getElementById('sc-player'));
+                if (window.SC && window.SC.Widget && !scWidget) {
+                    scWidget = SC.Widget(scIframe);
                     scWidget.bind(SC.Widget.Events.READY, function() {
                         scReady = true;
                         scWidget.setVolume(100);
-                        if (pendingPlay) {
+                        if (!isWebOrigin && pendingPlay) {
                             scWidget.play();
                             setUIState('playing');
                         }
                     });
                     scWidget.bind(SC.Widget.Events.PLAY, function() {
                         scConfirmed = true;
-                        clearTimeout(fallbackTimeout);
-                        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-                            ytPlayer.pauseVideo();
-                        }
-                        setUIState('playing');
+                        if (!ytConfirmed) setUIState('playing');
                     });
                     scWidget.bind(SC.Widget.Events.FINISH, function() {
                         scWidget.seekTo(0);
@@ -735,7 +758,7 @@
             if (window.SC) setupSoundCloud();
             else window.addEventListener('load', setupSoundCloud);
 
-            // Load YouTube IFrame API silently as backup only
+            // Load YouTube IFrame API when hosted over http/https
             if (isWebOrigin) {
                 const tag = document.createElement('script');
                 tag.src = "https://www.youtube.com/iframe_api";
@@ -747,7 +770,7 @@
             ytPlayer = new YT.Player('yt-player', {
                 height: '200',
                 width: '200',
-                videoId: "gl0smjMMQwA",
+                videoId: "WiXUkroGCMY",
                 playerVars: {
                     autoplay: 0,
                     controls: 0,
@@ -756,7 +779,7 @@
                     iv_load_policy: 3,
                     loop: 1,
                     modestbranding: 1,
-                    playlist: "gl0smjMMQwA",
+                    playlist: "WiXUkroGCMY",
                     playsinline: 1,
                     rel: 0
                 },
@@ -765,29 +788,43 @@
                         ytReady = true;
                         event.target.unMute();
                         event.target.setVolume(100);
-                        if (pendingPlay && !scReady) {
+                        if (pendingPlay && !scConfirmed) {
+                            event.target.seekTo(0, true);
                             event.target.playVideo();
                             setUIState('playing');
                         }
                     },
                     onStateChange: function(event) {
                         if (event.data === YT.PlayerState.PLAYING) {
-                            if (scConfirmed) {
-                                event.target.pauseVideo();
-                            } else {
-                                setUIState('playing');
+                            ytConfirmed = true;
+                            clearTimeout(fallbackTimer);
+                            if (scReady && scWidget) {
+                                try { scWidget.pause(); } catch (err) {}
                             }
+                            setUIState('playing');
                         } else if (event.data === YT.PlayerState.ENDED) {
-                            ytPlayer.seekTo(0);
+                            ytPlayer.seekTo(0, true);
                             ytPlayer.playVideo();
+                        }
+                    },
+                    onError: function() {
+                        if (!ytFallbackUsed) {
+                            ytFallbackUsed = true;
+                            ytPlayer.loadVideoById("gl0smjMMQwA");
+                            if (isPlaying || pendingPlay) {
+                                ytPlayer.playVideo();
+                            }
+                        } else if (isPlaying || pendingPlay) {
+                            startSoundCloud();
                         }
                     }
                 }
             });
         };
 
-        function stopMusic() {
-            clearTimeout(fallbackTimeout);
+        function stopAllMusic() {
+            clearTimeout(fallbackTimer);
+            ytConfirmed = false;
             scConfirmed = false;
             setUIState('paused');
 
@@ -796,20 +833,20 @@
                 return;
             }
 
-            if (scReady && scWidget) {
-                scWidget.pause();
-            }
             if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-                ytPlayer.pauseVideo();
+                try { ytPlayer.pauseVideo(); } catch (err) {}
+            }
+            if (scReady && scWidget) {
+                try { scWidget.pause(); } catch (err) {}
             }
         }
 
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (isPlaying || pendingPlay) {
-                stopMusic();
+                stopAllMusic();
             } else {
-                triggerStreamPlayback();
+                triggerPlayback();
             }
         });
     </script>
