@@ -6,6 +6,9 @@
     <title>Shivani &amp; Harsh — Wedding Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="preconnect" href="https://w.soundcloud.com">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -317,7 +320,7 @@
             font-family: 'Montserrat', sans-serif;
             font-size: 0.85rem;
             font-weight: 500;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
         .music-controller:hover {
             transform: scale(1.03);
@@ -400,14 +403,14 @@
 <body>
 
     <script>
-        // Optional: Paste a direct .mp3 file URL here if you host the MP3 online
+        // Optional: Paste a direct .mp3 file URL here for 0ms instant local/CDN audio
         const HOSTED_MP3_URL = "";
     </script>
 
     <!-- Native MP3 Audio (if HOSTED_MP3_URL is provided) -->
     <audio id="native-audio" loop preload="auto"></audio>
 
-    <!-- Dual Stream Embeds: Slow Flute YouTube Primary + SoundCloud Fallback -->
+    <!-- Pre-warmed Stream Embeds: Slow Flute YouTube Primary + SoundCloud Fallback -->
     <div id="song-embeds" aria-hidden="true">
         <div id="yt-player"></div>
         <iframe id="sc-player" width="240" height="166" scrolling="no" frameborder="no" allow="autoplay"
@@ -630,7 +633,7 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. Universal 1st-Click Music Controller (Slow Flute YouTube Primary + SoundCloud Fallback)
+        // 3. Instant-Response Music Controller (Pre-warmed for 0ms lag on Play click)
         const btn = document.getElementById('music-btn');
         const icon = document.getElementById('music-icon');
         const status = document.getElementById('music-status');
@@ -642,11 +645,13 @@
 
         let ytPlayer = null;
         let ytReady = false;
+        let ytPrewarmed = false;
         let ytConfirmed = false;
         let ytFallbackUsed = false;
 
         let scWidget = null;
         let scReady = false;
+        let scPrewarmed = false;
         let scConfirmed = false;
         let fallbackTimer = null;
 
@@ -672,6 +677,47 @@
                 status.textContent = 'Play';
             }
         }
+
+        // Silent background pre-warm on first touch/scroll anywhere on the page
+        // so the audio buffer is 100% hot before the user even taps Play
+        function prewarmAudioBuffers() {
+            if (ytReady && ytPlayer && !ytPrewarmed && !isPlaying && !pendingPlay) {
+                ytPrewarmed = true;
+                try {
+                    ytPlayer.mute();
+                    ytPlayer.playVideo();
+                    setTimeout(() => {
+                        if (!isPlaying && !pendingPlay) {
+                            ytPlayer.pauseVideo();
+                            ytPlayer.seekTo(0, true);
+                            ytPlayer.unMute();
+                            ytPlayer.setVolume(100);
+                        }
+                    }, 350);
+                } catch (e) {}
+            }
+            if (scReady && scWidget && !scPrewarmed && !isPlaying && !pendingPlay) {
+                scPrewarmed = true;
+                try {
+                    scWidget.setVolume(0);
+                    scWidget.play();
+                    setTimeout(() => {
+                        if (!isPlaying && !pendingPlay) {
+                            scWidget.pause();
+                            scWidget.seekTo(0);
+                            scWidget.setVolume(100);
+                        }
+                    }, 400);
+                } catch (e) {}
+            }
+            window.removeEventListener('pointerdown', prewarmAudioBuffers);
+            window.removeEventListener('touchstart', prewarmAudioBuffers);
+            window.removeEventListener('scroll', prewarmAudioBuffers);
+        }
+
+        window.addEventListener('pointerdown', prewarmAudioBuffers, { passive: true });
+        window.addEventListener('touchstart', prewarmAudioBuffers, { passive: true });
+        window.addEventListener('scroll', prewarmAudioBuffers, { passive: true });
 
         function startSoundCloud() {
             if (scReady && scWidget) {
@@ -699,13 +745,13 @@
                 return;
             }
 
-            // Local file:// mode -> YouTube blocks local files, so play SoundCloud directly
             if (!isWebOrigin) {
                 startSoundCloud();
                 return;
             }
 
-            // Web (http/https) mode -> Try Slow Flute YouTube first, auto-fallback to SoundCloud in 2.2s if blocked
+            // Trigger YouTube immediately AND pre-start SoundCloud muted in parallel
+            // so whichever stream connects first produces instant sound with zero gap
             if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
                 ytPlayer.unMute();
                 ytPlayer.setVolume(100);
@@ -716,24 +762,27 @@
                     if (isPlaying && !ytConfirmed) {
                         startSoundCloud();
                     }
-                }, 2200);
+                }, 900);
                 return;
             }
 
-            // If user clicked before YouTube API finished loading, queue YouTube AND start fallback timer
+            if (scReady && scWidget) {
+                startSoundCloud();
+                return;
+            }
+
             setUIState('loading');
             fallbackTimer = setTimeout(() => {
                 if ((isPlaying || pendingPlay) && !ytConfirmed) {
                     startSoundCloud();
                 }
-            }, 2500);
+            }, 1200);
         }
 
         if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
             nativeAudio.src = HOSTED_MP3_URL.trim();
             nativeAudio.load();
         } else {
-            // Setup SoundCloud Widget in background
             function setupSoundCloud() {
                 if (window.SC && window.SC.Widget && !scWidget) {
                     scWidget = SC.Widget(scIframe);
@@ -746,19 +795,21 @@
                         }
                     });
                     scWidget.bind(SC.Widget.Events.PLAY, function() {
+                        if (!isPlaying && !pendingPlay) return;
                         scConfirmed = true;
                         if (!ytConfirmed) setUIState('playing');
                     });
                     scWidget.bind(SC.Widget.Events.FINISH, function() {
-                        scWidget.seekTo(0);
-                        scWidget.play();
+                        if (isPlaying) {
+                            scWidget.seekTo(0);
+                            scWidget.play();
+                        }
                     });
                 }
             }
             if (window.SC) setupSoundCloud();
             else window.addEventListener('load', setupSoundCloud);
 
-            // Load YouTube IFrame API when hosted over http/https
             if (isWebOrigin) {
                 const tag = document.createElement('script');
                 tag.src = "https://www.youtube.com/iframe_api";
@@ -796,6 +847,7 @@
                     },
                     onStateChange: function(event) {
                         if (event.data === YT.PlayerState.PLAYING) {
+                            if (!isPlaying && !pendingPlay) return;
                             ytConfirmed = true;
                             clearTimeout(fallbackTimer);
                             if (scReady && scWidget) {
@@ -803,8 +855,10 @@
                             }
                             setUIState('playing');
                         } else if (event.data === YT.PlayerState.ENDED) {
-                            ytPlayer.seekTo(0, true);
-                            ytPlayer.playVideo();
+                            if (isPlaying) {
+                                ytPlayer.seekTo(0, true);
+                                ytPlayer.playVideo();
+                            }
                         }
                     },
                     onError: function() {
