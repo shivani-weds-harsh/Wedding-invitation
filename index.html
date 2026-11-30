@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shivani & Harsh — Wedding Invitation</title>
+    <title>Shivani &amp; Harsh — Wedding Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -357,16 +357,16 @@
             100% { height: 14px; }
         }
 
-        /* Offscreen Song Embeds */
+        /* Offscreen Song Embeds - kept active at low opacity so browser doesn't throttle audio */
         #song-embeds {
             position: fixed;
             width: 240px;
             height: 200px;
             bottom: 0;
             right: 0;
-            opacity: 0.001;
+            opacity: 0.01;
             pointer-events: none;
-            z-index: -1;
+            z-index: 1;
             overflow: hidden;
         }
 
@@ -464,7 +464,7 @@
         <header class="reveal visible">
             <div class="ganesha-emblem" id="ganesha-slot" title="Shubh Aarambh">
                 <img src="https://m.media-amazon.com/images/I/7113COrBIEL.jpg" alt="Lord Ganesha" referrerpolicy="no-referrer"
-                     onerror="this.parentElement.innerHTML='<svg width='42' height='42' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M32 10 C26 10 22 15 22 21 C22 26 25 29 29 31 C27 36 22 39 18 38 C15 37 14 34 16 32' /><path d='M32 10 C38 10 42 15 42 21 C42 25 39 29 35 31 C33 35 34 42 39 45 C42 47 45 45 44 42' /><path d='M22 18 C16 17 13 21 15 26 C16 29 20 30 23 28' /><path d='M42 18 C48 17 51 21 49 26 C48 29 44 30 41 28' /><path d='M26 10 L32 4 L38 10' /><circle cx='32' cy='18' r='1.5' fill='currentColor'/><path d='M20 52 C24 48 40 48 44 52' /></svg>';">
+                     onerror="this.parentElement.innerHTML='<svg width=\'42\' height=\'42\' viewBox=\'0 0 64 64\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M32 10 C26 10 22 15 22 21 C22 26 25 29 29 31 C27 36 22 39 18 38 C15 37 14 34 16 32\' /><path d=\'M32 10 C38 10 42 15 42 21 C42 25 39 29 35 31 C33 35 34 42 39 45 C42 47 45 45 44 42\' /><path d=\'M22 18 C16 17 13 21 15 26 C16 29 20 30 23 28\' /><path d=\'M42 18 C48 17 51 21 49 26 C48 29 44 30 41 28\' /><path d=\'M26 10 L32 4 L38 10\' /><circle cx=\'32\' cy=\'18\' r=\'1.5\' fill=\'currentColor\'/><path d=\'M20 52 C24 48 40 48 44 52\' /></svg>';">
             </div>
             <p class="mantra-title">|| Om Shri Ganeshaya Namah ||</p>
             <p class="mantra-sub">Vakratunda Mahakaya Suryakoti Samaprabha...</p>
@@ -473,7 +473,7 @@
         <!-- 2. Hindu Wedding Ceremony Photo (beachside mandap at sunset) -->
         <div class="scene-banner reveal visible" id="wedding-banner-slot">
             <img src="wedding-ceremony.jpg" width="1672" height="941" alt="Shubh Vivah Ceremony – bride and groom seated before the sacred fire beneath a flower-decked mandap on the beach at sunset"
-                 onerror="this.parentElement.innerHTML='<svg viewBox='0 0 800 220' xmlns='http://www.w3.org/2000/svg'><rect width='800' height='220' fill='#fde6c4'/><text x='400' y='115' text-anchor='middle' fill='#801b1b' font-family='Cinzel, serif' font-size='24'>Shubh Vivah</text></svg>';">
+                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#fde6c4\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#801b1b\' font-family=\'Cinzel, serif\' font-size=\'24\'>Shubh Vivah</text></svg>';">
         </div>
 
         <!-- Couple Announcement -->
@@ -488,22 +488,22 @@
             <p class="parents-text">(Son of Mrs. Smitaben Panchal &amp; Mr. Rohitkumar Panchal)</p>
         </section>
 
-        <div class="divider"><span>&#10045;</span></div>
+        <div class="divider"><span>✽</span></div>
 
         <!-- Wedding Event Card -->
         <section class="event-card reveal">
             <h2 class="event-title">SHUBH VIVAH</h2>
             <p class="event-detail">Wednesday, 27th January 2027 &nbsp;|&nbsp; 11:00 AM Onwards</p>
             <p class="event-venue">Venue: Dhananjoy Das Kathia Baba Sevashram, Marine Drive Rd, Baliapanda Housing Board Colony, Puri, Odisha</p>
-            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Shri+Kathia+Baba+Ashram+Puri+Odisha" target="_blank" rel="noopener noreferrer">
-                <span>&#128205;</span> View Wedding Venue on Google Maps
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shri+Kathia+Baba+Ashram+Puri+Odisha" target="_blank" rel="noopener noreferrer">
+                <span>📍</span> View Wedding Venue on Google Maps
             </a>
         </section>
 
         <!-- 3. Reception Illustration -->
         <div class="scene-banner reveal" id="reception-banner-slot">
             <img src="https://i.pinimg.com/736x/33/ff/0e/33ff0e4d646f7443de9d8d6d0d322578.jpg" alt="Wedding Reception" referrerpolicy="no-referrer"
-                 onerror="this.parentElement.innerHTML='<svg viewBox='0 0 800 220' xmlns='http://www.w3.org/2000/svg'><rect width='800' height='220' fill='#1e1b38'/><text x='400' y='115' text-anchor='middle' fill='#fde68a' font-family='Cinzel, serif' font-size='24'>Wedding Reception</text></svg>';">
+                 onerror="this.parentElement.innerHTML='<svg viewBox=\'0 0 800 220\' xmlns=\'http://www.w3.org/2000/svg\'><rect width=\'800\' height=\'220\' fill=\'#1e1b38\'/><text x=\'400\' y=\'115\' text-anchor=\'middle\' fill=\'#fde68a\' font-family=\'Cinzel, serif\' font-size=\'24\'>Wedding Reception</text></svg>';">
         </div>
 
         <!-- Reception Event Card -->
@@ -513,7 +513,7 @@
             <p class="event-detail">Sunday, 31st January 2027 &nbsp;|&nbsp; 6:00 PM Onwards</p>
             <p class="event-venue">Venue: AMC Party Plot, Shri Khandubhai Desai Marg, Kailash Nagar, Bapunagar, Ahmedabad, Gujarat</p>
             <a class="map-btn" href="https://maps.app.goo.gl/bD7QZQpCEKGr4FtD9" target="_blank" rel="noopener noreferrer">
-                <span>&#128205;</span> View Reception Venue on Google Maps
+                <span>📍</span> View Reception Venue on Google Maps
             </a>
         </section>
 
@@ -534,8 +534,8 @@
     </main>
 
     <!-- Minimal Play/Pause Button (No Song Title Displayed) -->
-    <button id="music-btn" class="music-controller" aria-label="Play or Pause Music">
-        <div class="music-icon" id="music-icon">&#9654;</div>
+    <button id="music-btn" class="music-controller" type="button" aria-label="Play or Pause Music">
+        <div class="music-icon" id="music-icon">▶</div>
         <span id="music-status">Play</span>
         <div class="equalizer">
             <span></span><span></span><span></span><span></span>
@@ -630,54 +630,101 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. Universal "Tum Se Hi (Instrumental)" Controller
-        // Works both when opened directly on your phone/PC (file://) AND when hosted globally (https://):
-        // - If hosted over http/https: plays the crystal-clear 320kbps YouTube stream (WiXUkroGCMY / gl0smjMMQwA)
-        // - If opened locally via file:// (where YouTube blocks embeds): seamlessly uses the SoundCloud instrumental stream
-        // - Never plays both at the same time, and starts ONLY when Play is clicked
+        // 3. Soft Flute "Tum Se Hi (Instrumental)" Controller (SoundCloud Primary)
         const btn = document.getElementById('music-btn');
         const icon = document.getElementById('music-icon');
         const status = document.getElementById('music-status');
         const nativeAudio = document.getElementById('native-audio');
 
         let isPlaying = false;
-        let ytPlayer = null;
-        let ytReady = false;
-        let ytConfirmed = false;
-        let ytFallbackUsed = false;
+        let pendingPlay = false;
 
         let scWidget = null;
         let scReady = false;
+        let scConfirmed = false;
+
+        let ytPlayer = null;
+        let ytReady = false;
         let fallbackTimeout = null;
 
         const isWebOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
-        function setPlayingUI(playing) {
-            isPlaying = playing;
-            if (playing) {
+        function setUIState(state) {
+            if (state === 'playing') {
+                isPlaying = true;
+                pendingPlay = false;
                 btn.classList.add('playing');
-                icon.innerHTML = '&#10074;&#10074;';
+                icon.innerHTML = '❚❚';
                 status.textContent = 'Pause';
-            } else {
+            } else if (state === 'loading') {
+                pendingPlay = true;
                 btn.classList.remove('playing');
-                icon.innerHTML = '&#9654;';
+                icon.innerHTML = '⏳';
+                status.textContent = 'Starting...';
+            } else {
+                isPlaying = false;
+                pendingPlay = false;
+                btn.classList.remove('playing');
+                icon.innerHTML = '▶';
                 status.textContent = 'Play';
             }
         }
 
+        function triggerStreamPlayback() {
+            clearTimeout(fallbackTimeout);
+
+            if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
+                nativeAudio.volume = 1.0;
+                nativeAudio.play()
+                    .then(() => setUIState('playing'))
+                    .catch(() => setUIState('paused'));
+                return;
+            }
+
+            // Always play the soft flute SoundCloud track (rushielmusic/tum-se-hi-instrumental) first
+            if (scReady && scWidget) {
+                scWidget.setVolume(100);
+                scWidget.play();
+                setUIState('playing');
+
+                // Only fall back to YouTube if SoundCloud fails to start within 2.5 seconds
+                fallbackTimeout = setTimeout(() => {
+                    if (isPlaying && !scConfirmed && isWebOrigin && ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                        ytPlayer.unMute();
+                        ytPlayer.setVolume(100);
+                        ytPlayer.playVideo();
+                    }
+                }, 2500);
+                return;
+            }
+
+            // If user clicked before SoundCloud finished initializing, queue immediate start
+            setUIState('loading');
+        }
+
         if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
             nativeAudio.src = HOSTED_MP3_URL.trim();
+            nativeAudio.load();
         } else {
-            // Initialize SoundCloud Widget immediately (works even when opened via file://)
+            // Initialize SoundCloud Soft Flute Instrumental Widget immediately
             function setupSoundCloud() {
                 if (window.SC && window.SC.Widget) {
                     scWidget = SC.Widget(document.getElementById('sc-player'));
                     scWidget.bind(SC.Widget.Events.READY, function() {
                         scReady = true;
                         scWidget.setVolume(100);
+                        if (pendingPlay) {
+                            scWidget.play();
+                            setUIState('playing');
+                        }
                     });
                     scWidget.bind(SC.Widget.Events.PLAY, function() {
-                        if (!ytConfirmed) setPlayingUI(true);
+                        scConfirmed = true;
+                        clearTimeout(fallbackTimeout);
+                        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                            ytPlayer.pauseVideo();
+                        }
+                        setUIState('playing');
                     });
                     scWidget.bind(SC.Widget.Events.FINISH, function() {
                         scWidget.seekTo(0);
@@ -688,7 +735,7 @@
             if (window.SC) setupSoundCloud();
             else window.addEventListener('load', setupSoundCloud);
 
-            // Also load YouTube IFrame API when hosted on http/https
+            // Load YouTube IFrame API silently as backup only
             if (isWebOrigin) {
                 const tag = document.createElement('script');
                 tag.src = "https://www.youtube.com/iframe_api";
@@ -700,7 +747,7 @@
             ytPlayer = new YT.Player('yt-player', {
                 height: '200',
                 width: '200',
-                videoId: "WiXUkroGCMY",
+                videoId: "gl0smjMMQwA",
                 playerVars: {
                     autoplay: 0,
                     controls: 0,
@@ -709,188 +756,62 @@
                     iv_load_policy: 3,
                     loop: 1,
                     modestbranding: 1,
-                    playlist: "WiXUkroGCMY",
+                    playlist: "gl0smjMMQwA",
                     playsinline: 1,
                     rel: 0
                 },
                 events: {
                     onReady: function(event) {
                         ytReady = true;
+                        event.target.unMute();
                         event.target.setVolume(100);
-                        event.target.cueVideoById("WiXUkroGCMY");
+                        if (pendingPlay && !scReady) {
+                            event.target.playVideo();
+                            setUIState('playing');
+                        }
                     },
                     onStateChange: function(event) {
                         if (event.data === YT.PlayerState.PLAYING) {
-                            ytConfirmed = true;
-                            clearTimeout(fallbackTimeout);
-                            if (scReady && scWidget) scWidget.pause();
-                            setPlayingUI(true);
+                            if (scConfirmed) {
+                                event.target.pauseVideo();
+                            } else {
+                                setUIState('playing');
+                            }
                         } else if (event.data === YT.PlayerState.ENDED) {
                             ytPlayer.seekTo(0);
                             ytPlayer.playVideo();
-                        }
-                    },
-                    onError: function() {
-                        if (!ytFallbackUsed) {
-                            ytFallbackUsed = true;
-                            ytPlayer.cueVideoById("gl0smjMMQwA");
-                            if (isPlaying) ytPlayer.playVideo();
-                        } else if (isPlaying && scReady && scWidget) {
-                            scWidget.play();
                         }
                     }
                 }
             });
         };
 
-        function startMusic() {
-            setPlayingUI(true);
-            clearTimeout(fallbackTimeout);
-
-            if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
-                nativeAudio.volume = 1.0;
-                nativeAudio.play().catch(() => setPlayingUI(false));
-                return;
-            }
-
-            // If opened locally (file://), play directly via SoundCloud instrumental stream
-            if (!isWebOrigin) {
-                if (scReady && scWidget) {
-                    scWidget.setVolume(100);
-                    scWidget.play();
-                } else {
-                    const scFrame = document.getElementById('sc-player');
-                    if (scFrame && scFrame.src.indexOf('auto_play=false') !== -1) {
-                        scFrame.src = scFrame.src.replace('auto_play=false', 'auto_play=true');
-                    }
-                }
-                return;
-            }
-
-            // If hosted on a web URL (http/https), start YouTube HD stream first
-            if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-                ytPlayer.unMute();
-                ytPlayer.setVolume(100);
-                ytPlayer.playVideo();
-
-                // Switch to SoundCloud automatically if YouTube does not start within 2 seconds
-                fallbackTimeout = setTimeout(() => {
-                    if (isPlaying && !ytConfirmed && scReady && scWidget) {
-                        scWidget.setVolume(100);
-                        scWidget.play();
-                    }
-                }, 2000);
-            } else if (scReady && scWidget) {
-                scWidget.setVolume(100);
-                scWidget.play();
-            }
-        }
-
         function stopMusic() {
             clearTimeout(fallbackTimeout);
-            ytConfirmed = false;
-            setPlayingUI(false);
+            scConfirmed = false;
+            setUIState('paused');
 
             if (HOSTED_MP3_URL && HOSTED_MP3_URL.trim() !== "") {
                 nativeAudio.pause();
                 return;
             }
 
-            if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-                ytPlayer.pauseVideo();
-            }
             if (scReady && scWidget) {
                 scWidget.pause();
+            }
+            if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                ytPlayer.pauseVideo();
             }
         }
 
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (isPlaying) {
+            if (isPlaying || pendingPlay) {
                 stopMusic();
             } else {
-                startMusic();
+                triggerStreamPlayback();
             }
         });
     </script>
-  <script src="https://youtube.com"></script>
-<script>
-  window.addEventListener('load', function () {
-    var oldBtn = document.querySelector('button');
-    if (!oldBtn) return;
-
-    // Strip the broken multi-click listener while keeping original button styling
-    var newBtn = oldBtn.cloneNode(true);
-    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-
-    var ytPlayer = null;
-    var ready = false;
-    var playing = false;
-    var wantToPlay = false;
-
-    function updateLabel(isPlaying) {
-      playing = isPlaying;
-      newBtn.innerHTML = isPlaying ? '⏸ Pause' : '▶ Play';
-    }
-
-    function initYouTube() {
-      var ytDiv = document.getElementById('yt-player');
-      if (!ytDiv) return;
-      ytPlayer = new YT.Player('yt-player', {
-        height: '1',
-        width: '1',
-        videoId: 'YOUR_YOUTUBE_ID_HERE',
-        playerVars: {
-          autoplay: 0,
-          loop: 1,
-          playlist: 'YOUR_YOUTUBE_ID_HERE'
-        },
-        events: {
-          onReady: function (e) {
-            ready = true;
-            e.target.setVolume(100);
-            if (wantToPlay) {
-              e.target.playVideo();
-              wantToPlay = false;
-            }
-          },
-          onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) updateLabel(true);
-            if (e.data === YT.PlayerState.PAUSED) updateLabel(false);
-            if (e.data === YT.PlayerState.ENDED) {
-              e.target.seekTo(0);
-              e.target.playVideo();
-            }
-          }
-        }
-      });
-    }
-
-    if (window.YT && window.YT.Player) {
-      initYouTube();
-    } else {
-      var prevReady = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () {
-        if (prevReady) prevReady();
-        initYouTube();
-      };
-    }
-
-    newBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!ready || !ytPlayer) {
-        wantToPlay = true;
-        newBtn.innerHTML = '⏳ Loading...';
-        return;
-      }
-      if (playing) {
-        ytPlayer.pauseVideo();
-      } else {
-        ytPlayer.playVideo();
-      }
-    });
-  });
-</script>
 </body>
 </html>
